@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matías Valdivia | Portafolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .skill-card:hover { transform: translateY(-5px); transition: all 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+
+<div id="app" class="min-h-screen">
+    <nav class="fixed w-full z-50 glass py-4 px-6 flex justify-between items-center animate__animated animate__fadeInDown">
+        <h1 class="text-xl font-bold text-cyan-400 tracking-tighter">MV.DEV</h1>
+        <div class="space-x-6 hidden md:block text-sm font-medium">
+            <a href="#home" class="hover:text-cyan-400 transition">Inicio</a>
+            <a href="#about" class="hover:text-cyan-400 transition">Sobre Mí</a>
+            <a href="#skills" class="hover:text-cyan-400 transition">Habilidades</a>
+            <a href="#projects" class="hover:text-cyan-400 transition">Proyectos</a>
+            <a href="#contact" class="hover:text-cyan-400 transition">Contacto</a>
+        </div>
+    </nav>
+
+    <section id="home" class="h-screen flex flex-col justify-center items-center text-center px-4">
+        <div class="animate__animated animate__zoomIn">
+            <span class="text-cyan-400 font-mono mb-4 block uppercase tracking-widest text-sm">Bienvenido a mi espacio</span>
+            <h2 class="text-6xl md:text-8xl font-extrabold mb-4 tracking-tight">Matías Valdivia</h2>
+            <div class="text-2xl md:text-3xl text-slate-400 h-12">
+                Soy <span id="typed" class="text-cyan-400"></span>
+            </div>
+            <div class="mt-10 space-x-4">
+                <a href="#projects" class="bg-cyan-500 hover:bg-cyan-600 text-slate-950 px-8 py-3 rounded-full font-bold transition-all shadow-lg shadow-cyan-500/20">Ver Proyectos</a>
+                <a href="#contact" class="border border-slate-700 hover:bg-slate-800 px-8 py-3 rounded-full font-bold transition-all">Contacto</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 px-6 bg-slate-900/50">
+        <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="animate__animated animate__fadeInLeft">
+                <h3 class="text-3xl font-bold mb-6 text-cyan-400">Sobre mí</h3>
+                <p class="text-slate-400 leading-relaxed mb-4">
+                    Tengo 18 años y soy estudiante en <span class="text-white">Duoc UC Puerto Montt</span>. Me apasiona resolver problemas mediante código, centrándome en la eficiencia y el aprendizaje continuo.
+                </p>
+                <p class="text-slate-400 leading-relaxed">
+                    Más allá de la pantalla, soy un deportista polifuncional y bajista, lo que me ha enseñado la importancia del ritmo, la disciplina y el trabajo en equipo para lograr grandes resultados.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 animate__animated animate__fadeInRight">
+                <div class="glass p-6 rounded-2xl text-center">
+                    <span class="block text-3xl font-bold text-white">100%</span>
+                    <span class="text-xs text-slate-500 uppercase">Compromiso</span>
+                </div>
+                <div class="glass p-6 rounded-2xl text-center">
+                    <span class="block text-3xl font-bold text-white">Go/Py</span>
+                    <span class="text-xs text-slate-500 uppercase">Enfoque</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h3 class="text-3xl font-bold text-cyan-400">Habilidades</h3>
+                    <p class="text-slate-500">Filtrar por categoría</p>
+                </div>
+                <div class="flex space-x-2">
+                    <button v-for="cat in categories" @click="activeCat = cat" 
+                            :class="activeCat === cat ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-400'"
+                            class="px-4 py-1 rounded-md text-xs font-bold transition-all capitalize">
+                        {{ cat }}
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div v-for="skill in filteredSkills" :key="skill.name" 
+                     class="skill-card glass p-6 rounded-xl border-l-4 border-cyan-500 animate__animated animate__fadeInUp">
+                    <i :data-lucide="skill.icon" class="mb-4 text-cyan-400"></i>
+                    <h4 class="font-bold text-white">{{ skill.name }}</h4>
+                    <p class="text-xs text-slate-500 mt-1">{{ skill.level }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 px-6 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-3xl font-bold mb-12 text-center text-cyan-400">Proyecto Destacado</h3>
+            <div class="max-w-2xl mx-auto glass rounded-3xl overflow-hidden hover:border-cyan-500/50 transition-all group">
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-6">
+                        <i data-lucide="github" class="w-10 h-10 text-cyan-400"></i>
+                        <span class="bg-cyan-500/10 text-cyan-400 text-[10px] px-2 py-1 rounded font-mono">DUOC UC 2026</span>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 group-hover:text-cyan-400 transition">Fundamentos de Programación</h4>
+                    <p class="text-slate-400 mb-6 text-sm">
+                        Repositorio centralizado para el campus Puerto Montt. Incluye lógica avanzada, estructuras de control y ejercicios prácticos diseñados para guiar a nuevos estudiantes en el mundo del desarrollo.
+                    </p>
+                    <a href="https://github.com/hachimaki-dev/fundamentos_de_programacion_alumnos_DuocUCPMontt_2026.git" 
+                       target="_blank"
+                       class="inline-flex items-center text-cyan-400 font-bold hover:underline">
+                        Explorar Repositorio <i data-lucide="external-link" class="ml-2 w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-xl mx-auto text-center">
+            <h3 class="text-3xl font-bold mb-8 text-cyan-400">¿Hablamos?</h3>
+            <div class="glass p-8 rounded-3xl shadow-2xl">
+                <p class="text-slate-400 mb-8">Siempre estoy abierto a nuevos desafíos y colaboraciones.</p>
+                <button @click="sendContact" class="w-full bg-cyan-500 hover:bg-cyan-600 text-slate-950 font-bold py-4 rounded-xl transition-all flex justify-center items-center">
+                    <i data-lucide="mail" class="mr-2"></i> Enviar Mensaje Directo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-slate-900 text-center text-slate-600 text-sm">
+        <p>&copy; 2026 Matías Valdivia. Hecho con Vue & Tailwind.</p>
+    </footer>
+</div>
+
+<script>
+    const { createApp, ref, computed, onMounted } = Vue;
+
+    createApp({
+        setup() {
+            const activeCat = ref('todos');
+            const categories = ['todos', 'tecnología', 'deportes', 'música'];
+
+            const skills = [
+                { name: 'Python', icon: 'code', cat: 'tecnología', level: 'Intermedio' },
+                { name: 'Linux', icon: 'terminal', cat: 'tecnología', level: 'Sistemas' },
+                { name: 'Git/GitHub', icon: 'git-branch', cat: 'tecnología', level: 'Versionado' },
+                { name: 'Excel', icon: 'table', cat: 'tecnología', level: 'Análisis' },
+                { name: 'Básquetbol', icon: 'activity', cat: 'deportes', level: 'Ala-pívot' },
+                { name: 'Fútbol', icon: 'target', cat: 'deportes', level: 'Arquero' },
+                { name: 'Bajo Eléctrico', icon: 'music', cat: 'música', level: 'Bajista' },
+                { name: 'Gaming', icon: 'gamepad-2', cat: 'deportes', level: 'CS:GO / CS2' }
+            ];
+
+            const filteredSkills = computed(() => {
+                if (activeCat.value === 'todos') return skills;
+                return skills.filter(s => s.cat === activeCat.value);
+            });
+
+            const sendContact = () => {
+                Swal.fire({
+                    title: '¡Mensaje Enviado!',
+                    text: 'Gracias por contactarme, Matías te responderá pronto.',
+                    icon: 'success',
+                    background: '#1e293b',
+                    color: '#f1f5f9',
+                    confirmButtonColor: '#06b6d4'
+                });
+            };
+
+            onMounted(() => {
+                lucide.createIcons();
+                new Typed('#typed', {
+                    strings: ['Programador Python', 'Estudiante Duoc UC', 'Bajista Creativo', 'Arquero y Ala-pívot'],
+                    typeSpeed: 50,
+                    backSpeed: 30,
+                    loop: true
+                });
+            });
+
+            return { activeCat, categories, filteredSkills, sendContact };
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>
